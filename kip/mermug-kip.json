@@ -128,46 +128,37 @@
     {
      "x": 16,
      "y": 5,
-     "w": 4,
-     "h": 4,
-     "id": "f50912c0-07c0-5b3b-a59d-5db305e15f09",
+     "w": 8,
+     "h": 11,
+     "id": "077fe523-f8bb-5731-a671-232506cb08d6",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "f50912c0-07c0-5b3b-a59d-5db305e15f09",
+       "type": "widget-wind-steer",
+       "uuid": "077fe523-f8bb-5731-a671-232506cb08d6",
        "config": {
-        "displayName": "SOG",
         "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "contrast",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": true,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
         "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.navigation.speedOverGround",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
+        "dataTimeout": 5
        }
       }
      }
     },
     {
-     "x": 20,
-     "y": 5,
+     "x": 16,
+     "y": 16,
      "w": 4,
      "h": 4,
      "id": "393012d6-34f0-5b4f-a10c-d0d316ef710a",
@@ -206,32 +197,34 @@
      }
     },
     {
-     "x": 16,
-     "y": 9,
-     "w": 8,
-     "h": 11,
-     "id": "eb73f9be-6e3f-5184-ae23-4805b29f3e43",
+     "x": 20,
+     "y": 16,
+     "w": 4,
+     "h": 4,
+     "id": "cb8dbdea-a555-5bed-ab10-edcc1e6cb2e0",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-wind-steer",
-       "uuid": "eb73f9be-6e3f-5184-ae23-4805b29f3e43",
+       "type": "widget-datetime",
+       "uuid": "cb8dbdea-a555-5bed-ab10-edcc1e6cb2e0",
        "config": {
+        "displayName": "Time",
         "filterSelfPaths": true,
-        "compassModeEnabled": true,
-        "windSectorEnable": true,
-        "windSectorWindowSeconds": 30,
-        "laylineEnable": true,
-        "laylineAngle": 42,
-        "waypointEnable": true,
-        "courseOverGroundEnable": true,
-        "driftEnable": true,
-        "awsEnable": true,
-        "twsEnable": true,
-        "twaEnable": true,
-        "sailSetupEnable": false,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
         "enableTimeout": true,
-        "dataTimeout": 5
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
        }
       }
      }
@@ -241,17 +234,17 @@
      "y": 20,
      "w": 4,
      "h": 4,
-     "id": "89891e0c-47cd-5ca2-a2fd-acd946400784",
+     "id": "d7e508a4-0031-5638-a5ac-991df4b71fca",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
        "type": "widget-numeric",
-       "uuid": "89891e0c-47cd-5ca2-a2fd-acd946400784",
+       "uuid": "d7e508a4-0031-5638-a5ac-991df4b71fca",
        "config": {
-        "displayName": "STW",
+        "displayName": "Bearing to WP T",
         "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "contrast",
+        "numDecimal": 0,
+        "color": "purple",
         "ignoreZones": false,
         "showMin": false,
         "showMax": false,
@@ -261,13 +254,13 @@
         "paths": {
          "numericPath": {
           "description": "Numeric Data",
-          "path": "self.navigation.speedThroughWater",
+          "path": "self.navigation.course.calcValues.bearingTrue",
           "source": "default",
           "pathType": "number",
           "isPathConfigurable": true,
-          "convertUnitTo": "knots",
+          "convertUnitTo": "deg",
           "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
+          "pathSkUnitsFilter": "rad",
           "sampleTime": 1000,
           "suppressBootstrapNull": true
          }
@@ -281,17 +274,17 @@
      "y": 20,
      "w": 4,
      "h": 4,
-     "id": "51557def-5088-51d8-aa6a-34208d71bfc2",
+     "id": "56793227-4520-57c9-a10d-cb152e0ebb7b",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
        "type": "widget-numeric",
-       "uuid": "51557def-5088-51d8-aa6a-34208d71bfc2",
+       "uuid": "56793227-4520-57c9-a10d-cb152e0ebb7b",
        "config": {
-        "displayName": "Set T",
+        "displayName": "Distance to WP",
         "filterSelfPaths": true,
-        "numDecimal": 0,
-        "color": "blue",
+        "numDecimal": 2,
+        "color": "purple",
         "ignoreZones": false,
         "showMin": false,
         "showMax": false,
@@ -301,13 +294,13 @@
         "paths": {
          "numericPath": {
           "description": "Numeric Data",
-          "path": "self.environment.current.setTrue",
+          "path": "self.navigation.course.calcValues.distance",
           "source": "default",
           "pathType": "number",
           "isPathConfigurable": true,
-          "convertUnitTo": "deg",
+          "convertUnitTo": "nm",
           "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "rad",
+          "pathSkUnitsFilter": "m",
           "sampleTime": 1000,
           "suppressBootstrapNull": true
          }
@@ -328,7 +321,7 @@
      "x": 0,
      "y": 0,
      "w": 12,
-     "h": 14,
+     "h": 12,
      "id": "9a423764-3bb8-52fe-afda-acb9d25d2390",
      "selector": "widget-host2",
      "input": {
@@ -345,10 +338,10 @@
      }
     },
     {
-     "x": 12,
-     "y": 0,
+     "x": 0,
+     "y": 12,
      "w": 12,
-     "h": 14,
+     "h": 12,
      "id": "5db4a9e4-23d8-508f-a3b9-eff947c8084a",
      "selector": "widget-host2",
      "input": {
@@ -367,120 +360,63 @@
      }
     },
     {
-     "x": 0,
-     "y": 14,
-     "w": 6,
-     "h": 10,
-     "id": "c2ed26d4-906e-5518-aae6-78dce7abb8b2",
+     "x": 12,
+     "y": 0,
+     "w": 12,
+     "h": 18,
+     "id": "dd2d31e0-441e-531b-a6d5-be8e6fca26da",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "c2ed26d4-906e-5518-aae6-78dce7abb8b2",
+       "type": "widget-wind-steer",
+       "uuid": "dd2d31e0-441e-531b-a6d5-be8e6fca26da",
        "config": {
-        "displayName": "STW",
         "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "contrast",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": false,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
         "enableTimeout": true,
-        "dataTimeout": 5,
-        "sampleTime": 500,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.navigation.speedThroughWater",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 500,
-          "suppressBootstrapNull": true
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "x": 6,
-     "y": 14,
-     "w": 6,
-     "h": 10,
-     "id": "43cc6ec0-22d7-5f57-a838-83f6e7ab690a",
-     "selector": "widget-host2",
-     "input": {
-      "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "43cc6ec0-22d7-5f57-a838-83f6e7ab690a",
-       "config": {
-        "displayName": "TWS",
-        "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "blue",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
-        "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.speedTrue",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
+        "dataTimeout": 5
        }
       }
      }
     },
     {
      "x": 12,
-     "y": 14,
+     "y": 18,
      "w": 6,
-     "h": 10,
-     "id": "94faaa0b-3715-5ced-a442-e1ea58d6e6cd",
+     "h": 6,
+     "id": "41aadd00-f86c-507e-a6bd-7cbc4923b058",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "94faaa0b-3715-5ced-a442-e1ea58d6e6cd",
+       "type": "widget-datetime",
+       "uuid": "41aadd00-f86c-507e-a6bd-7cbc4923b058",
        "config": {
-        "displayName": "TWD",
+        "displayName": "Time",
         "filterSelfPaths": true,
-        "numDecimal": 0,
-        "color": "blue",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
         "enableTimeout": true,
         "dataTimeout": 5,
         "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.directionTrue",
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
           "source": "default",
-          "pathType": "number",
+          "pathType": "Date",
           "isPathConfigurable": true,
-          "convertUnitTo": "deg",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "rad",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
+          "sampleTime": 1000
          }
         }
        }
@@ -489,9 +425,9 @@
     },
     {
      "x": 18,
-     "y": 14,
+     "y": 18,
      "w": 6,
-     "h": 10,
+     "h": 6,
      "id": "2c33ec7f-85b0-59fc-a23c-9489ccd87b17",
      "selector": "widget-host2",
      "input": {
@@ -538,49 +474,39 @@
     {
      "x": 0,
      "y": 0,
-     "w": 12,
-     "h": 12,
-     "id": "bce6857b-400f-5464-a80d-047d32a129d8",
+     "w": 14,
+     "h": 24,
+     "id": "cf9a0cfc-3eaa-5695-af70-583cbca1abe8",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "bce6857b-400f-5464-a80d-047d32a129d8",
+       "type": "widget-wind-steer",
+       "uuid": "cf9a0cfc-3eaa-5695-af70-583cbca1abe8",
        "config": {
-        "displayName": "STW",
         "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "contrast",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": false,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
         "enableTimeout": true,
-        "dataTimeout": 5,
-        "sampleTime": 500,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.navigation.speedThroughWater",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 500,
-          "suppressBootstrapNull": true
-         }
-        }
+        "dataTimeout": 5
        }
       }
      }
     },
     {
-     "x": 12,
+     "x": 14,
      "y": 0,
-     "w": 12,
-     "h": 12,
+     "w": 10,
+     "h": 8,
      "id": "586b033d-bde6-5c25-a206-b00a2d386e49",
      "selector": "widget-host2",
      "input": {
@@ -617,10 +543,10 @@
      }
     },
     {
-     "x": 0,
-     "y": 12,
-     "w": 12,
-     "h": 12,
+     "x": 14,
+     "y": 8,
+     "w": 10,
+     "h": 8,
      "id": "3cebe3bb-ec93-58cf-a677-90285320d97c",
      "selector": "widget-host2",
      "input": {
@@ -657,39 +583,32 @@
      }
     },
     {
-     "x": 12,
-     "y": 12,
-     "w": 12,
-     "h": 12,
-     "id": "d64f5783-e5cd-5c2b-a5a5-547019c4b0af",
+     "x": 14,
+     "y": 16,
+     "w": 10,
+     "h": 8,
+     "id": "b89acae4-5ab8-5963-a07c-272c2aefd858",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "d64f5783-e5cd-5c2b-a5a5-547019c4b0af",
+       "type": "widget-datetime",
+       "uuid": "b89acae4-5ab8-5963-a07c-272c2aefd858",
        "config": {
-        "displayName": "TWD",
+        "displayName": "Time",
         "filterSelfPaths": true,
-        "numDecimal": 0,
-        "color": "blue",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
         "enableTimeout": true,
         "dataTimeout": 5,
         "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.directionTrue",
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
           "source": "default",
-          "pathType": "number",
+          "pathType": "Date",
           "isPathConfigurable": true,
-          "convertUnitTo": "deg",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "rad",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
+          "sampleTime": 1000
          }
         }
        }
@@ -709,35 +628,34 @@
      "y": 0,
      "w": 8,
      "h": 8,
-     "id": "49d3e107-6d98-5a79-acde-9164592c88a0",
+     "id": "6f19c57e-3226-5aee-ab58-6109459e2518",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
        "type": "widget-numeric",
-       "uuid": "49d3e107-6d98-5a79-acde-9164592c88a0",
+       "uuid": "6f19c57e-3226-5aee-ab58-6109459e2518",
        "config": {
-        "displayName": "STW",
+        "displayName": "% polar",
         "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "contrast",
+        "numDecimal": 0,
+        "color": "green",
         "ignoreZones": false,
         "showMin": false,
         "showMax": false,
         "showMiniChart": false,
         "enableTimeout": true,
         "dataTimeout": 5,
-        "sampleTime": 500,
         "paths": {
          "numericPath": {
           "description": "Numeric Data",
-          "path": "self.navigation.speedThroughWater",
+          "path": "self.performance.polarSpeedRatio",
           "source": "default",
           "pathType": "number",
           "isPathConfigurable": true,
-          "convertUnitTo": "knots",
+          "convertUnitTo": "percent",
           "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 500,
+          "pathSkUnitsFilter": "ratio",
+          "sampleTime": 1000,
           "suppressBootstrapNull": true
          }
         }
@@ -790,17 +708,17 @@
      "y": 0,
      "w": 8,
      "h": 8,
-     "id": "6f19c57e-3226-5aee-ab58-6109459e2518",
+     "id": "4fda0dca-7b9a-5a94-ab74-b709c4655cfa",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
        "type": "widget-numeric",
-       "uuid": "6f19c57e-3226-5aee-ab58-6109459e2518",
+       "uuid": "4fda0dca-7b9a-5a94-ab74-b709c4655cfa",
        "config": {
-        "displayName": "% polar",
+        "displayName": "VMG",
         "filterSelfPaths": true,
-        "numDecimal": 0,
-        "color": "green",
+        "numDecimal": 1,
+        "color": "contrast",
         "ignoreZones": false,
         "showMin": false,
         "showMax": false,
@@ -810,13 +728,13 @@
         "paths": {
          "numericPath": {
           "description": "Numeric Data",
-          "path": "self.performance.polarSpeedRatio",
+          "path": "self.performance.velocityMadeGood",
           "source": "default",
           "pathType": "number",
           "isPathConfigurable": true,
-          "convertUnitTo": "percent",
+          "convertUnitTo": "knots",
           "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "ratio",
+          "pathSkUnitsFilter": "m/s",
           "sampleTime": 1000,
           "suppressBootstrapNull": true
          }
@@ -840,7 +758,7 @@
         "displayName": "TWA",
         "filterSelfPaths": true,
         "numDecimal": 0,
-        "color": "contrast",
+        "color": "yellow",
         "ignoreZones": false,
         "showMin": false,
         "showMax": false,
@@ -910,126 +828,6 @@
      "y": 8,
      "w": 8,
      "h": 8,
-     "id": "4fda0dca-7b9a-5a94-ab74-b709c4655cfa",
-     "selector": "widget-host2",
-     "input": {
-      "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "4fda0dca-7b9a-5a94-ab74-b709c4655cfa",
-       "config": {
-        "displayName": "VMG",
-        "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "contrast",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
-        "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.performance.velocityMadeGood",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "x": 0,
-     "y": 16,
-     "w": 8,
-     "h": 8,
-     "id": "7a14040f-cc13-5788-abbe-ae63e2adc106",
-     "selector": "widget-host2",
-     "input": {
-      "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "7a14040f-cc13-5788-abbe-ae63e2adc106",
-       "config": {
-        "displayName": "TWS",
-        "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "blue",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
-        "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.speedTrue",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "x": 8,
-     "y": 16,
-     "w": 8,
-     "h": 8,
-     "id": "530596ef-93af-5107-a9a9-db66efb7461b",
-     "selector": "widget-host2",
-     "input": {
-      "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "530596ef-93af-5107-a9a9-db66efb7461b",
-       "config": {
-        "displayName": "TWD",
-        "filterSelfPaths": true,
-        "numDecimal": 0,
-        "color": "blue",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
-        "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.directionTrue",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "deg",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "rad",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "x": 16,
-     "y": 16,
-     "w": 8,
-     "h": 8,
      "id": "ef6226ad-4a06-5228-aca7-909a21e8445e",
      "selector": "widget-host2",
      "input": {
@@ -1059,6 +857,384 @@
           "pathSkUnitsFilter": "rad",
           "sampleTime": 1000,
           "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 0,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "id": "31c3bb71-6003-570e-a4c5-90325e018b00",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "31c3bb71-6003-570e-a4c5-90325e018b00",
+       "config": {
+        "displayName": "Bearing to WP T",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.bearingTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 8,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "id": "e6af6c9d-efd7-5145-aa4b-7e37746d121e",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "e6af6c9d-efd7-5145-aa4b-7e37746d121e",
+       "config": {
+        "displayName": "Distance to WP",
+        "filterSelfPaths": true,
+        "numDecimal": 2,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.distance",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "nm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 16,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "id": "e6a62e45-5101-5278-ae3e-97bc70a7d987",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "e6a62e45-5101-5278-ae3e-97bc70a7d987",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "4ec9f3ce-bfff-5788-ab4b-3960e5d69aa4",
+   "name": "Waypoint",
+   "icon": "dashboard-pin",
+   "collapseSplitShell": true,
+   "configuration": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "h": 24,
+     "id": "2dd537a4-3141-5b5b-a470-8a9295d0bf73",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-wind-steer",
+       "uuid": "2dd537a4-3141-5b5b-a470-8a9295d0bf73",
+       "config": {
+        "filterSelfPaths": true,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": true,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
+        "enableTimeout": true,
+        "dataTimeout": 5
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 0,
+     "w": 10,
+     "h": 8,
+     "id": "357045d9-30d7-501c-a918-799080d16357",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "357045d9-30d7-501c-a918-799080d16357",
+       "config": {
+        "displayName": "Bearing to WP T",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.bearingTrue",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 8,
+     "w": 10,
+     "h": 8,
+     "id": "b3248934-b19e-5dc7-adc1-8dc8abbbc3a8",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "b3248934-b19e-5dc7-adc1-8dc8abbbc3a8",
+       "config": {
+        "displayName": "Distance to WP",
+        "filterSelfPaths": true,
+        "numDecimal": 2,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.distance",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "nm",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 16,
+     "w": 5,
+     "h": 4,
+     "id": "004c307d-48fa-5ab2-a13d-e87cf8d1def7",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "004c307d-48fa-5ab2-a13d-e87cf8d1def7",
+       "config": {
+        "displayName": "VMG to WP",
+        "filterSelfPaths": true,
+        "numDecimal": 1,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.velocityMadeGood",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "knots",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m/s",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 19,
+     "y": 16,
+     "w": 5,
+     "h": 4,
+     "id": "c193b8ad-44ec-5d16-a71e-dffb47fe6f05",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-numeric",
+       "uuid": "c193b8ad-44ec-5d16-a71e-dffb47fe6f05",
+       "config": {
+        "displayName": "Cross track",
+        "filterSelfPaths": true,
+        "numDecimal": 0,
+        "color": "purple",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.navigation.course.calcValues.crossTrackError",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "feet",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "m",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 14,
+     "y": 20,
+     "w": 5,
+     "h": 4,
+     "id": "11140678-6a01-5855-ab20-86fa153e78a3",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "11140678-6a01-5855-ab20-86fa153e78a3",
+       "config": {
+        "displayName": "ETA",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "purple",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.course.calcValues.estimatedTimeOfArrival",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 19,
+     "y": 20,
+     "w": 5,
+     "h": 4,
+     "id": "1c4f2c79-483d-5449-aafe-4c96a7f83301",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "1c4f2c79-483d-5449-aafe-4c96a7f83301",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
+        "color": "contrast",
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
          }
         }
        }
@@ -1095,128 +1271,39 @@
     {
      "x": 15,
      "y": 0,
-     "w": 3,
-     "h": 6,
-     "id": "433d0f31-490b-51a8-a851-ebcc514acfcc",
+     "w": 9,
+     "h": 13,
+     "id": "1825eeb9-c405-5b76-a15d-e10b60454475",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "433d0f31-490b-51a8-a851-ebcc514acfcc",
+       "type": "widget-wind-steer",
+       "uuid": "1825eeb9-c405-5b76-a15d-e10b60454475",
        "config": {
-        "displayName": "TWD",
         "filterSelfPaths": true,
-        "numDecimal": 0,
-        "color": "blue",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": false,
-        "showMiniChart": false,
+        "compassModeEnabled": true,
+        "windSectorEnable": true,
+        "windSectorWindowSeconds": 30,
+        "laylineEnable": true,
+        "laylineAngle": 30,
+        "waypointEnable": false,
+        "courseOverGroundEnable": true,
+        "driftEnable": true,
+        "awsEnable": true,
+        "twsEnable": true,
+        "twaEnable": true,
+        "sailSetupEnable": false,
         "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.directionTrue",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "deg",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "rad",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "x": 18,
-     "y": 0,
-     "w": 3,
-     "h": 6,
-     "id": "f5ff294f-e6e7-5ae7-af05-14df548fe170",
-     "selector": "widget-host2",
-     "input": {
-      "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "f5ff294f-e6e7-5ae7-af05-14df548fe170",
-       "config": {
-        "displayName": "TWS",
-        "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "blue",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": true,
-        "showMiniChart": false,
-        "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.speedTrue",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "x": 21,
-     "y": 0,
-     "w": 3,
-     "h": 6,
-     "id": "d1223f7c-9746-5a0e-aa44-a9f7b7726522",
-     "selector": "widget-host2",
-     "input": {
-      "widgetProperties": {
-       "type": "widget-numeric",
-       "uuid": "d1223f7c-9746-5a0e-aa44-a9f7b7726522",
-       "config": {
-        "displayName": "AWS",
-        "filterSelfPaths": true,
-        "numDecimal": 1,
-        "color": "contrast",
-        "ignoreZones": false,
-        "showMin": false,
-        "showMax": true,
-        "showMiniChart": false,
-        "enableTimeout": true,
-        "dataTimeout": 5,
-        "paths": {
-         "numericPath": {
-          "description": "Numeric Data",
-          "path": "self.environment.wind.speedApparent",
-          "source": "default",
-          "pathType": "number",
-          "isPathConfigurable": true,
-          "convertUnitTo": "knots",
-          "showPathSkUnitsFilter": true,
-          "pathSkUnitsFilter": "m/s",
-          "sampleTime": 1000,
-          "suppressBootstrapNull": true
-         }
-        }
+        "dataTimeout": 5
        }
       }
      }
     },
     {
      "x": 15,
-     "y": 6,
+     "y": 13,
      "w": 9,
-     "h": 9,
+     "h": 7,
      "id": "a7caddb5-09ca-50d1-a094-f55881e38a96",
      "selector": "widget-host2",
      "input": {
@@ -1247,32 +1334,73 @@
     },
     {
      "x": 15,
-     "y": 15,
-     "w": 9,
-     "h": 9,
-     "id": "7212bbbf-3a53-5dcf-a882-2c4413244e06",
+     "y": 20,
+     "w": 5,
+     "h": 4,
+     "id": "87766931-4609-5937-a9a1-02f220e8db99",
      "selector": "widget-host2",
      "input": {
       "widgetProperties": {
-       "type": "widget-data-chart",
-       "uuid": "7212bbbf-3a53-5dcf-a882-2c4413244e06",
+       "type": "widget-numeric",
+       "uuid": "87766931-4609-5937-a9a1-02f220e8db99",
        "config": {
-        "displayName": "TWA, 10 min",
+        "displayName": "TWA",
         "filterSelfPaths": true,
-        "datachartPath": "self.environment.wind.angleTrueWater",
-        "datachartSource": "default",
-        "convertUnitTo": "deg",
-        "timeScale": "minute",
-        "period": 10,
         "numDecimal": 0,
+        "color": "yellow",
+        "ignoreZones": false,
+        "showMin": false,
+        "showMax": false,
+        "showMiniChart": false,
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "numericPath": {
+          "description": "Numeric Data",
+          "path": "self.environment.wind.angleTrueWater",
+          "source": "default",
+          "pathType": "number",
+          "isPathConfigurable": true,
+          "convertUnitTo": "deg",
+          "showPathSkUnitsFilter": true,
+          "pathSkUnitsFilter": "rad",
+          "sampleTime": 1000,
+          "suppressBootstrapNull": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "w": 4,
+     "h": 4,
+     "id": "f40250d8-aba1-5385-a32c-aaa589225069",
+     "selector": "widget-host2",
+     "input": {
+      "widgetProperties": {
+       "type": "widget-datetime",
+       "uuid": "f40250d8-aba1-5385-a32c-aaa589225069",
+       "config": {
+        "displayName": "Time",
+        "filterSelfPaths": true,
+        "dateFormat": "HH:mm",
+        "dateTimezone": "America/Los_Angeles",
         "color": "contrast",
-        "datasetAverageArray": "sma",
-        "showAverageData": true,
-        "showDatasetAverageValueLine": true,
-        "showLabel": true,
-        "showTimeScale": true,
-        "showYScale": true,
-        "showDataPoints": false
+        "enableTimeout": true,
+        "dataTimeout": 5,
+        "paths": {
+         "gaugePath": {
+          "description": "Date / Time",
+          "path": "self.navigation.datetime",
+          "source": "default",
+          "pathType": "Date",
+          "isPathConfigurable": true,
+          "sampleTime": 1000
+         }
+        }
        }
       }
      }

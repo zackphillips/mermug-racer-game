@@ -42,8 +42,8 @@ const text = (x, y, wd, h, displayName, p, color = 'contrast') => w('widget-text
   displayName, filterSelfPaths: true, color, enableTimeout: false, dataTimeout: 5,
   paths: { stringPath: { description: 'String Data', path: 'self.' + p, source: 'default', pathType: 'string', isPathConfigurable: true, sampleTime: 1000 } },
 });
-const time = (x, y, wd, h, displayName, p, dateFormat = 'HH:mm', color = 'contrast') => w('widget-datetime', x, y, wd, h, {
-  displayName, filterSelfPaths: true, dateFormat, dateTimezone: TZ, color, enableTimeout: false, dataTimeout: 5,
+const time = (x, y, wd, h, displayName, p, dateFormat = 'HH:mm', color = 'contrast', o = {}) => w('widget-datetime', x, y, wd, h, {
+  displayName, filterSelfPaths: true, dateFormat, dateTimezone: TZ, color, enableTimeout: false, dataTimeout: 5, ...o,
   paths: { gaugePath: { description: 'Date / Time', path: 'self.' + p, source: 'default', pathType: 'Date', isPathConfigurable: true, sampleTime: 1000 } },
 });
 const tank = (x, y, wd, h, displayName, p, color) => w('widget-gauge-ng-linear', x, y, wd, h, {
@@ -57,10 +57,13 @@ const chart = (x, y, wd, h, displayName, p, unit, timeScale, period, o = {}) => 
   timeScale, period, numDecimal: 1, color: 'contrast', datasetAverageArray: 'sma', showAverageData: true,
   showDatasetAverageValueLine: true, showLabel: true, showTimeScale: true, showYScale: true, ...o,
 });
-const windsteer = (x, y, wd, h) => w('widget-wind-steer', x, y, wd, h, {
+// KIP parks the waypoint marker on north when there is no destination, so it is on only where
+// the bearing tile next to it reads "--" and gives that away.
+const windsteer = (x, y, wd, h, waypointEnable = false) => w('widget-wind-steer', x, y, wd, h, {
   filterSelfPaths: true, compassModeEnabled: true, windSectorEnable: true, windSectorWindowSeconds: 30,
-  // 42 deg is the active polar's best VMG angle at 8 to 10 kn true.
-  laylineEnable: true, laylineAngle: 42, waypointEnable: true, courseOverGroundEnable: true, driftEnable: true,
+  // KIP draws these lines around the apparent wind, so this is an apparent angle: the polar's best
+  // upwind VMG (42 to 50 deg true) works out to 28 to 32 deg apparent in 6 to 12 kn true.
+  laylineEnable: true, laylineAngle: 30, waypointEnable, courseOverGroundEnable: true, driftEnable: true,
   awsEnable: true, twsEnable: true, twaEnable: true, sailSetupEnable: false, ...live,
 });
 const states = (x, y, wd, h, displayName, items) => w('widget-zones-state-panel', x, y, wd, h, {
@@ -79,53 +82,68 @@ const HOUSE = 'electrical.batteries.house';
 const SOLAR = 'electrical.solar.bimini';
 const PUCK = { propane: 'sensors.propane_b_CD_A5_8E_1A_0E_FC', black: 'sensors.blackwater_stern_D3_8C_0D_58_BA_27', fuel: 'sensors.fuel_reserve_D3_D4_D2_7D_A9_EC' };
 
+// Destination data comes from Signal K's Course Provider and reads "--" with no active waypoint.
+const WPT = 'navigation.course.calcValues';
+const clock = (x, y, wd, h) => time(x, y, wd, h, 'Time', 'navigation.datetime', 'HH:mm', 'contrast', live);
+const btw = (x, y, wd, h) => num(x, y, wd, h, 'Bearing to WP T', WPT + '.bearingTrue', 'deg', { ...live, numDecimal: 0, color: 'purple' });
+const dtw = (x, y, wd, h) => num(x, y, wd, h, 'Distance to WP', WPT + '.distance', 'nm', { ...live, numDecimal: 2, color: 'purple' });
+
+// Deck pages leave out what the Garmins already show: STW, SOG, TWD, TWS, AWA and AWS as numbers.
 const pages = [
   { key: 'helm', name: 'Helm', icon: 'dashboard-map', widgets: [
     w('widget-freeboardsk', 0, 0, 16, 24),
     num(16, 0, 8, 5, 'Below keel', 'environment.depth.belowKeel', 'ft', { ...live, sampleTime: 500, showMiniChart: true, inverseYAxis: true, yScaleMin: 0, yScaleMax: 60, color: 'yellow' }),
-    num(16, 5, 4, 4, 'SOG', 'navigation.speedOverGround', 'kn', live),
-    num(20, 5, 4, 4, 'COG T', 'navigation.courseOverGroundTrue', 'deg', { ...live, numDecimal: 0 }),
-    windsteer(16, 9, 8, 11),
-    num(16, 20, 4, 4, 'STW', 'navigation.speedThroughWater', 'kn', live),
-    num(20, 20, 4, 4, 'Set T', 'environment.current.setTrue', 'deg', { ...live, numDecimal: 0, color: 'blue' }),
+    windsteer(16, 5, 8, 11, true),
+    num(16, 16, 4, 4, 'COG T', 'navigation.courseOverGroundTrue', 'deg', { ...live, numDecimal: 0 }),
+    clock(20, 16, 4, 4),
+    btw(16, 20, 4, 4),
+    dtw(20, 20, 4, 4),
   ] },
 
   { key: 'start', name: 'Start', icon: 'dashboard-activity-chart', widgets: [
-    w('widget-racer-timer', 0, 0, 12, 14, { displayName: 'TTS', playBeeps: true, filterSelfPaths: true, color: 'contrast' }),
-    w('widget-racer-line', 12, 0, 12, 14, { displayName: 'DTS', playBeeps: true, filterSelfPaths: true, convertUnitTo: 'm', numDecimal: 0, color: 'contrast' }),
-    num(0, 14, 6, 10, 'STW', 'navigation.speedThroughWater', 'kn', { ...live, sampleTime: 500 }),
-    num(6, 14, 6, 10, 'TWS', 'environment.wind.speedTrue', 'kn', { ...live, color: 'blue' }),
-    num(12, 14, 6, 10, 'TWD', 'environment.wind.directionTrue', 'deg', { ...live, numDecimal: 0, color: 'blue' }),
-    num(18, 14, 6, 10, 'Current', 'environment.current.drift', 'kn', live),
+    w('widget-racer-timer', 0, 0, 12, 12, { displayName: 'TTS', playBeeps: true, filterSelfPaths: true, color: 'contrast' }),
+    w('widget-racer-line', 0, 12, 12, 12, { displayName: 'DTS', playBeeps: true, filterSelfPaths: true, convertUnitTo: 'm', numDecimal: 0, color: 'contrast' }),
+    windsteer(12, 0, 12, 18),
+    clock(12, 18, 6, 6),
+    num(18, 18, 6, 6, 'Current', 'environment.current.drift', 'kn', live),
   ] },
 
-  // Read from the helm, 12 ft from the dodger: four tiles is what a 9.5 in screen can carry at that range.
+  // Read from the helm, 12 ft from the dodger: the rose at full height plus three big tiles.
   { key: 'race', name: 'Race', icon: 'dashboard-beating-starboard', widgets: [
-    num(0, 0, 12, 12, 'STW', 'navigation.speedThroughWater', 'kn', { ...live, sampleTime: 500 }),
-    num(12, 0, 12, 12, '% polar', 'performance.polarSpeedRatio', 'pct', { ...live, numDecimal: 0, color: 'green' }),
-    num(0, 12, 12, 12, 'TWA', 'environment.wind.angleTrueWater', 'deg', { ...live, numDecimal: 0, color: 'yellow' }),
-    num(12, 12, 12, 12, 'TWD', 'environment.wind.directionTrue', 'deg', { ...live, numDecimal: 0, color: 'blue' }),
+    windsteer(0, 0, 14, 24),
+    num(14, 0, 10, 8, '% polar', 'performance.polarSpeedRatio', 'pct', { ...live, numDecimal: 0, color: 'green' }),
+    num(14, 8, 10, 8, 'TWA', 'environment.wind.angleTrueWater', 'deg', { ...live, numDecimal: 0, color: 'yellow' }),
+    clock(14, 16, 10, 8),
   ] },
 
   { key: 'racedata', name: 'Race data', icon: 'dashboard-digital-meter', widgets: [
-    num(0, 0, 8, 8, 'STW', 'navigation.speedThroughWater', 'kn', { ...live, sampleTime: 500 }),
+    num(0, 0, 8, 8, '% polar', 'performance.polarSpeedRatio', 'pct', { ...live, numDecimal: 0, color: 'green' }),
     num(8, 0, 8, 8, 'Polar speed', 'performance.polarSpeed', 'kn', { ...live, color: 'green' }),
-    num(16, 0, 8, 8, '% polar', 'performance.polarSpeedRatio', 'pct', { ...live, numDecimal: 0, color: 'green' }),
-    num(0, 8, 8, 8, 'TWA', 'environment.wind.angleTrueWater', 'deg', { ...live, numDecimal: 0 }),
+    num(16, 0, 8, 8, 'VMG', 'performance.velocityMadeGood', 'kn', live),
+    num(0, 8, 8, 8, 'TWA', 'environment.wind.angleTrueWater', 'deg', { ...live, numDecimal: 0, color: 'yellow' }),
     num(8, 8, 8, 8, 'Target TWA', 'performance.targetAngle', 'deg', { ...live, numDecimal: 0, color: 'green' }),
-    num(16, 8, 8, 8, 'VMG', 'performance.velocityMadeGood', 'kn', live),
-    num(0, 16, 8, 8, 'TWS', 'environment.wind.speedTrue', 'kn', { ...live, color: 'blue' }),
-    num(8, 16, 8, 8, 'TWD', 'environment.wind.directionTrue', 'deg', { ...live, numDecimal: 0, color: 'blue' }),
-    num(16, 16, 8, 8, 'Heel', 'navigation.attitude.roll', 'deg', { ...live, numDecimal: 0, color: 'orange' }),
+    num(16, 8, 8, 8, 'Heel', 'navigation.attitude.roll', 'deg', { ...live, numDecimal: 0, color: 'orange' }),
+    btw(0, 16, 8, 8),
+    dtw(8, 16, 8, 8),
+    clock(16, 16, 8, 8),
+  ] },
+
+  { key: 'waypoint', name: 'Waypoint', icon: 'dashboard-pin', widgets: [
+    windsteer(0, 0, 14, 24, true),
+    btw(14, 0, 10, 8),
+    dtw(14, 8, 10, 8),
+    num(14, 16, 5, 4, 'VMG to WP', WPT + '.velocityMadeGood', 'kn', { ...live, color: 'purple' }),
+    num(19, 16, 5, 4, 'Cross track', WPT + '.crossTrackError', 'ft', { ...live, numDecimal: 0, color: 'purple' }),
+    time(14, 20, 5, 4, 'ETA', WPT + '.estimatedTimeOfArrival', 'HH:mm', 'purple', live),
+    clock(19, 20, 5, 4),
   ] },
 
   { key: 'wind', name: 'Wind', icon: 'dashboard-chart', widgets: [
     w('widget-windtrends-chart', 0, 0, 15, 24, { filterSelfPaths: true, color: 'contrast', timeScale: 'Last 30 Minutes' }),
-    num(15, 0, 3, 6, 'TWD', 'environment.wind.directionTrue', 'deg', { ...live, numDecimal: 0, color: 'blue' }),
-    num(18, 0, 3, 6, 'TWS', 'environment.wind.speedTrue', 'kn', { ...live, showMax: true, color: 'blue' }),
-    num(21, 0, 3, 6, 'AWS', 'environment.wind.speedApparent', 'kn', { ...live, showMax: true }),
-    chart(15, 6, 9, 9, 'TWS, 3 h', 'environment.wind.speedTrue', 'kn', 'hour', 3, { color: 'blue', startScaleAtZero: true, showDatasetMaximumValueLine: true }),
-    chart(15, 15, 9, 9, 'TWA, 10 min', 'environment.wind.angleTrueWater', 'deg', 'minute', 10, { numDecimal: 0, showDataPoints: false }),
+    windsteer(15, 0, 9, 13),
+    chart(15, 13, 9, 7, 'TWS, 3 h', 'environment.wind.speedTrue', 'kn', 'hour', 3, { color: 'blue', startScaleAtZero: true, showDatasetMaximumValueLine: true }),
+    num(15, 20, 5, 4, 'TWA', 'environment.wind.angleTrueWater', 'deg', { ...live, numDecimal: 0, color: 'yellow' }),
+    clock(20, 20, 4, 4),
   ] },
 
   // Pixel 4a, landscape: 851 x 393 CSS px. KIP never reflows its grid, so this page is built for that shape.
